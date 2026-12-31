@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.kendidunyan.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CreateWorldScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

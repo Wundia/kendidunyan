@@ -1,0 +1,1 @@
+Kendi .nbt dosyalarını bu klasöre koy (küçük harf, rakam, _ ; örn: kale_1.nbt)
