@@ -94,10 +94,12 @@ public final class Prefabs {
         if (resource.isEmpty()) return null;
         try (InputStream in = resource.get().open()) {
             CompoundTag tag = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
-            StructureTemplate template = new StructureTemplate();
+            var constructor = StructureTemplate.class.getDeclaredConstructor();
+            constructor.setAccessible(true);
+            StructureTemplate template = constructor.newInstance();
             template.load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
             return template;
-        } catch (IOException e) {
+        } catch (IOException | ReflectiveOperationException e) {
             return null;
         }
     }
